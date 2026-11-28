@@ -1,0 +1,297 @@
+{
+  "certificates": [
+    {
+      "cert": "edge-a",
+      "site": "tickets.show.test",
+      "issuerKey": "ca-hill",
+      "serial": "0142",
+      "chain": "roots-modern",
+      "mustStaple": true
+    },
+    {
+      "cert": "edge-b",
+      "site": "tickets.show.test",
+      "issuerKey": "ca-coast",
+      "serial": "0142",
+      "chain": "roots-modern",
+      "mustStaple": false
+    },
+    {
+      "cert": "edge-c",
+      "site": "tickets.show.test",
+      "issuerKey": "ca-tent",
+      "serial": "93",
+      "chain": "roots-legacy",
+      "mustStaple": false
+    }
+  ],
+  "clients": [
+    {
+      "client": "phone",
+      "trustChains": [
+        "roots-modern"
+      ]
+    },
+    {
+      "client": "old-pad",
+      "trustChains": [
+        "roots-legacy"
+      ]
+    },
+    {
+      "client": "kiosk",
+      "trustChains": [
+        "roots-modern",
+        "roots-legacy"
+      ]
+    }
+  ],
+  "statusSigners": [
+    {
+      "key": "ra",
+      "issuers": [
+        "ca-hill"
+      ],
+      "until": 40,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA3GRHYzaYI2a9JNy2+hSUvz0GRLw4QgkZLR2OFAvzzds=\n-----END PUBLIC KEY-----\n",
+      "from": 0
+    },
+    {
+      "key": "rb",
+      "issuers": [
+        "ca-coast"
+      ],
+      "until": 55,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAIiLhvFXo1bnucvNGLZ8GtFAHLBD841aqB+STaf4wlgg=\n-----END PUBLIC KEY-----\n",
+      "from": 0
+    },
+    {
+      "key": "rc",
+      "issuers": [
+        "ca-tent"
+      ],
+      "until": 55,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAXRPg6ofT6ae7/mG+60Y8RhUcKBfmtdPDoG7fUAuF7fo=\n-----END PUBLIC KEY-----\n",
+      "from": 0
+    },
+    {
+      "key": "ra-extra",
+      "issuers": [
+        "ca-hill"
+      ],
+      "until": 36,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAOLvynw7w9WV3igUW+2pRMxOJdFVu/p9fkyWPPR6qal8=\n-----END PUBLIC KEY-----\n",
+      "from": 0
+    },
+    {
+      "key": "limited",
+      "issuers": [
+        "ca-coast"
+      ],
+      "until": 50,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJIF/JtwyNBdmZVx8xYT+1WWMxpmromeVU0FxZ/1jEw8=\n-----END PUBLIC KEY-----\n",
+      "from": 0
+    }
+  ],
+  "responses": [
+    {
+      "response": "a-good",
+      "arrival": 2,
+      "body": "{\"status\":\"good\",\"issuerKey\":\"ca-hill\",\"serial\":\"0142\",\"thisUpdate\":0,\"nextUpdate\":13,\"revokedAt\":null}",
+      "key": "ra",
+      "signature": "b1d2z47HVo5ONbFKIOcu9h3Jj3ECAyC+9xYSgEy1iyZlK0iCNyYbq00J5A6B6NxWbZ+L4GDu5iX/M66Tmqt1CQ=="
+    },
+    {
+      "response": "b-good",
+      "arrival": 6,
+      "body": "{\"status\":\"good\",\"issuerKey\":\"ca-coast\",\"serial\":\"0142\",\"thisUpdate\":4,\"nextUpdate\":40,\"revokedAt\":null}",
+      "key": "rb",
+      "signature": "wFvxUbVt3+WlYkjT3C5ewD0/IXkwDYWwxt2RTqF/G3yjapqy0GRYQdGILoFjD0+Bm/Dcx7O7PtODQUnbB+WGAw=="
+    },
+    {
+      "response": "a-revoked",
+      "arrival": 16,
+      "body": "{\"status\":\"revoked\",\"issuerKey\":\"ca-hill\",\"serial\":\"0142\",\"thisUpdate\":15,\"nextUpdate\":30,\"revokedAt\":14}",
+      "key": "ra-extra",
+      "signature": "L6ulGfB3PfSE1JoHZwuFYPsin+xx60KEGpzvOjclgIteHrvjHqG+A0UBd+6gx/7XCpnNuBjkCRrv84OWGb84Dg=="
+    },
+    {
+      "response": "c-unknown",
+      "arrival": 19,
+      "body": "{\"status\":\"unknown\",\"issuerKey\":\"ca-tent\",\"serial\":\"93\",\"thisUpdate\":17,\"nextUpdate\":35,\"revokedAt\":null}",
+      "key": "rc",
+      "signature": "mJlVqS8ha8H+phJRAp61jcZCLx6gXVTJ1gsRkuP4RkOHa3AGUA3Wzn/d2Ut8ry4SlDhea0Zr+2+ybHIB0iLzBQ=="
+    },
+    {
+      "response": "a-late-good",
+      "arrival": 20,
+      "body": "{\"status\":\"good\",\"issuerKey\":\"ca-hill\",\"serial\":\"0142\",\"thisUpdate\":15,\"nextUpdate\":33,\"revokedAt\":null}",
+      "key": "ra",
+      "signature": "MYei0T4n3U1Eno3FVZnQAz6p0Ykxmch01/0BqEGkcESA39EdlgbJV5nGgpOKU4AnSs7B/1a3Zd7X2SsSvbmoCA=="
+    },
+    {
+      "response": "c-wrong-issuer",
+      "arrival": 20,
+      "body": "{\"status\":\"good\",\"issuerKey\":\"ca-tent\",\"serial\":\"93\",\"thisUpdate\":17,\"nextUpdate\":35,\"revokedAt\":null}",
+      "key": "limited",
+      "signature": "R/JF+HQzmpANavlRes+u6WFDulaPzf/Hlxn+MO1klcsyO76Z5rZ7U1b6hX4YhBaqbgxYgEQ57/SUSpeoiRCeAg=="
+    }
+  ],
+  "policies": [
+    {
+      "site": "tickets.show.test",
+      "purpose": "sale",
+      "maxGrace": 0
+    },
+    {
+      "site": "tickets.show.test",
+      "purpose": "calendar",
+      "maxGrace": 15
+    }
+  ],
+  "loads": [
+    {
+      "at": 4,
+      "edge": "east",
+      "loadId": "e1",
+      "cert": "edge-a",
+      "response": "a-good",
+      "state": "applied"
+    },
+    {
+      "at": 10,
+      "edge": "west",
+      "loadId": "w1",
+      "cert": "edge-b",
+      "response": "b-good",
+      "state": "planned"
+    },
+    {
+      "at": 18,
+      "edge": "west",
+      "loadId": "w1",
+      "cert": "edge-b",
+      "response": "b-good",
+      "state": "applied"
+    },
+    {
+      "at": 20,
+      "edge": "east",
+      "loadId": "e2",
+      "cert": "edge-a",
+      "response": "a-late-good",
+      "state": "applied"
+    },
+    {
+      "at": 24,
+      "edge": "north",
+      "loadId": "n1",
+      "cert": "edge-c",
+      "response": "c-unknown",
+      "state": "applied"
+    }
+  ],
+  "handshakes": [
+    {
+      "at": 5,
+      "attempt": "h1",
+      "client": "phone",
+      "edge": "east",
+      "cert": "edge-a",
+      "response": "a-good",
+      "session": "s7"
+    },
+    {
+      "at": 12,
+      "attempt": "h2",
+      "client": "phone",
+      "edge": "west",
+      "cert": "edge-b",
+      "response": "b-good",
+      "session": "s8"
+    },
+    {
+      "at": 19,
+      "attempt": "h3",
+      "client": "kiosk",
+      "edge": "west",
+      "cert": "edge-b",
+      "response": "b-good",
+      "session": "s9"
+    },
+    {
+      "at": 21,
+      "attempt": "h4",
+      "client": "phone",
+      "edge": "east",
+      "cert": "edge-a",
+      "response": "a-late-good",
+      "session": "s7"
+    },
+    {
+      "at": 25,
+      "attempt": "h5",
+      "client": "old-pad",
+      "edge": "north",
+      "cert": "edge-c",
+      "response": "c-unknown",
+      "session": "s0"
+    }
+  ],
+  "requestObservations": [
+    {
+      "at": 6,
+      "session": "s7",
+      "purpose": "sale",
+      "request": "q1"
+    },
+    {
+      "at": 11,
+      "session": "s7",
+      "purpose": "calendar",
+      "request": "q2"
+    },
+    {
+      "at": 15,
+      "session": "s7",
+      "purpose": "sale",
+      "request": "q9"
+    },
+    {
+      "at": 17,
+      "session": "s7",
+      "purpose": "sale",
+      "request": "q3"
+    },
+    {
+      "at": 20,
+      "session": "s9",
+      "purpose": "sale",
+      "request": "q4"
+    },
+    {
+      "at": 25,
+      "session": "s0",
+      "purpose": "calendar",
+      "request": "q5"
+    },
+    {
+      "at": 25,
+      "session": "s0",
+      "purpose": "sale",
+      "request": "q6"
+    },
+    {
+      "at": 42,
+      "session": "s9",
+      "purpose": "calendar",
+      "request": "q7"
+    },
+    {
+      "at": 42,
+      "session": "s9",
+      "purpose": "sale",
+      "request": "q8"
+    }
+  ]
+}
